@@ -2,6 +2,8 @@
   lib,
   rustPlatform,
   makeWrapper,
+  pkg-config,
+  sqlite,
   cargo,
   rustc,
   gcc,
@@ -31,7 +33,12 @@ rustPlatform.buildRustPackage {
   };
   cargoLock.lockFile = ../tools/bench/Cargo.lock;
 
-  nativeBuildInputs = [ makeWrapper ];
+  nativeBuildInputs = [
+    makeWrapper
+    pkg-config
+  ];
+  # nixpkgs 26.11 sets LIBSQLITE3_SYS_USE_PKG_CONFIG=1, which overrides rusqlite's `bundled` feature
+  buildInputs = [ sqlite ];
 
   postInstall = ''
     wrapProgram $out/bin/automata-bench --prefix PYTHONPATH : ${spot-platform}/${python3.sitePackages} --prefix PATH : ${
