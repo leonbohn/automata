@@ -42,7 +42,7 @@ rustc-hash = "2.1.3"
 test-log = { version = "0.2", features = ["trace"] }
 criterion = "0.8"
 # the runner (gungraun-runner) must have exactly this version
-gungraun = "=0.20.0"
+gungraun = "=0.20.1"
 proptest = "1.12.0"
 
 [features]
